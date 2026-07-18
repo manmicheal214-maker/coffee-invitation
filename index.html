@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Need a caffeine break this evening? ☕</title>
+
+<style>
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", "Poppins", sans-serif;
+}
+
+body {
+    background: linear-gradient(
+        180deg,
+        #ffc8b8,
+        #ff9e72,
+        #f7a8c5,
+        #c9b6e8,
+        #a9d8ff
+    );
+}
+
+/* =========================
+   SUNRISE BACKGROUND
+========================= */
+
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    animation: pageEnter 2s ease forwards;
+}
+
+.sky {
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(
+        180deg,
+        #ffd6c8,
+        #ffb07c,
+        #f5a4c8,
+        #c7b6e8,
+        #a8d8ff
+    );
+}
+
+.sun {
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:
+    radial-gradient(circle,
+    #fff7bd,
+    #ffd36a 45%,
+    rgba(255,200,80,.2));
+    left:50%;
+    bottom:-120px;
+    transform:translateX(-50%);
+    animation:sunRise 12s ease forwards;
+    box-shadow:
+    0 0 60px #ffd36a,
+    0 0 120px rgba(255,220,100,.6);
+}
+
+.cloud {
+    position:absolute;
+    width:180px;
+    height:50px;
+    background:rgba(255,255,255,.35);
+    border-radius:50px;
+    filter:blur(3px);
+}
+
+.cloud:before,
+.cloud:after {
+    content:"";
+    position:absolute;
+    background:inherit;
+    border-radius:50%;
+}
+
+.cloud:before {
+    width:70px;
+    height:70px;
+    top:-30px;
+    left:30px;
+}
+
+.cloud:after {
+    width:90px;
+    height:90px;
+    top:-40px;
+    right:25px;
+}
+
+.c1 {
+    top:18%;
+    left:-220px;
+    animation:cloudMove 40s linear infinite;
+}
+
+.c2 {
+    top:35%;
+    left:-300px;
+    transform:scale(.7);
+    animation:cloudMove 55s linear infinite;
+}
+
+
+/* =========================
+   GLASS CARD
+========================= */
+
+.card {
+    position:absolute;
+    z-index:10;
+    top:50%;
+    left:50%;
+    transform:
+    translate(-50%,-50%)
+    translate(var(--mx,0),var(--my,0));
+
+    width:min(90%,520px);
+
+    padding:40px;
+
+    text-align:center;
+
+    background:
+    rgba(255,255,255,.25);
+
+    backdrop-filter:blur(18px);
+
+    border:
+    1px solid rgba(255,255,255,.4);
+
+    border-radius:35px;
+
+    box-shadow:
+    0 30px 80px rgba(120,70,90,.25);
+
+    transition:.4s ease;
+}
+
+h1 {
+    margin:0;
+    font-size:3rem;
+    color:#8b4664;
+    font-family:cursive;
+
+    opacity:0;
+    animation:titleIn 2s 2s forwards;
+}
+
+
+.message {
+    margin-top:20px;
+    color:#5c4050;
+    font-size:1.05rem;
+    line-height:1.7;
+    white-space:pre-line;
+
+    min-height:170px;
+}
+
+
+button {
+    margin-top:20px;
+    padding:18px 30px;
+    border:none;
+    border-radius:50px;
+
+    background:
+    linear-gradient(45deg,#ff7fa8,#ffb36b);
+
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+
+    box-shadow:
+    0 0 25px rgba(255,120,150,.7);
+
+    animation:
+    glow 2s infinite;
+
+    transition:.3s;
+}
+
+button:hover {
+    transform:scale(1.08);
+}
+
+
+/* =========================
+   CAT
+========================= */
+
+.cat-area {
+    position:absolute;
+    bottom:70px;
+    left:-250px;
+
+    transform:
+    translate(var(--mx,0),var(--my,0));
+
+    animation:
+    catWalk 7s 1s forwards;
+}
+
+.cat {
+    position:relative;
+    width:130px;
+    height:100px;
+
+    animation:breathe 3s infinite;
+}
+
+.body {
+    position:absolute;
+    width:90px;
+    height:60px;
+    background:#fff;
+    border-radius:50px;
+    bottom:0;
+    left:20px;
+}
+
+.head {
+    position:absolute;
+    width:70px;
+    height:70px;
+    background:#fff;
+    border-radius:50%;
+    top:0;
+    left:0;
+}
+
+.ear {
+    position:absolute;
+    width:30px;
+    height:35px;
+    background:#fff;
+    top:-15px;
+    transform:rotate(45deg);
+}
+
+.e1 {
+    left:5px;
+}
+
+.e2 {
+    right:5px;
+}
+
+.eye {
+    position:absolute;
+    width:8px;
+    height:12px;
+    background:#333;
+    border-radius:50%;
+    top:32px;
+    animation:blink 5s infinite;
+}
+
+.eye1 {
+    left:20px;
+}
+
+.eye2 {
+    right:20px;
+}
+
+.tail {
+    position:absolute;
+    width:70px;
+    height:15px;
+    border-radius:20px;
+    background:#fff;
+    right:-40px;
+    bottom:25px;
+
+    animation:tailMove 2s infinite;
+}
+
+
+/* =========================
+   COFFEE
+========================= */
+
+.table {
+    position:absolute;
+    width:160px;
+    height:15px;
+    background:#9b6040;
+    border-radius:20px;
+    bottom:-10px;
+    left:150px;
+}
+
+.coffee {
+    position:absolute;
+    bottom:10px;
+    left:190px;
+}
+
+.cup {
+    width:55px;
+    height:50px;
+    background:#fff;
+    border-radius:0 0 25px 25px;
+    position:relative;
+}
+
+.cup:after {
+    content:"";
+    position:absolute;
+    right:-18px;
+    top:10px;
+    width:20px;
+    height:25px;
+    border:5px solid white;
+    border-radius:50%;
+}
+
+.liquid {
+    position:absolute;
+    top:5px;
+    left:5px;
+    right:5px;
+    height:10px;
+    background:#6b3820;
+    border-radius:50%;
+}
+
+
+.steam {
+    position:absolute;
+    bottom:60px;
+    width:10px;
+    height:60px;
+    border-radius:50%;
+    background:white;
+    opacity:.7;
+    filter:blur(4px);
+
+    animation:steam 3s infinite;
+}
+
+.s2 {
+    left:20px;
+    animation-delay:1s;
+}
+
+.s3 {
+    left:40px;
+    animation-delay:2s;
+}
+
+
+/* =========================
+ HEART PARTICLES
+========================= */
+
+.heart {
+    position:absolute;
+    color:#ff719d;
+    animation:heartFloat linear infinite;
+    opacity:.8;
+}
+
+
+/* =========================
+ CONFETTI
+========================= */
+
+.confetti {
+    position:absolute;
+    width:10px;
+    height:10px;
+    z-index:30;
+}
+
+
+/* =========================
+ ANIMATIONS
+========================= */
+
+@keyframes sunRise {
+    to {
+        bottom:35%;
+    }
+}
+
+@keyframes cloudMove {
+    to {
+        transform:translateX(130vw);
+    }
+}
+
+@keyframes pageEnter {
+    from {opacity:0}
+    to {opacity:1}
+}
+
+@keyframes titleIn {
+    to {opacity:1}
+}
+
+@keyframes catWalk {
+    to {
+        left:35%;
+    }
+}
+
+@keyframes breathe {
+    50% {transform:translateY(-4px)}
+}
+
+@keyframes blink {
+    0%,90%,100% {height:12px}
+    95% {height:2px}
+}
+
+@keyframes tailMove {
+    50% {transform:rotate(25deg)}
+}
+
+@keyframes steam {
+    from {
+        transform:translateY(0);
+        opacity:.7;
+    }
+    to {
+        transform:translateY(-80px);
+        opacity:0;
+    }
+}
+
+@keyframes heartFloat {
+    from {
+        transform:translateY(100vh);
+    }
+
+    to {
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+@keyframes glow {
+    50% {
+        box-shadow:
+        0 0 40px #ff91b5;
+    }
+}
+
+
+@media(max-width:600px){
+
+.card {
+    padding:25px;
+}
+
+h1 {
+    font-size:2.3rem;
+}
+
+.message {
+    font-size:.95rem;
+}
+
+.cat-area {
+    bottom:40px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="scene">
+
+<div class="sky"></div>
+
+<div class="sun"></div>
+
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+
+
+<!-- CAT -->
+<div class="cat-area parallax">
+
+<div class="cat">
+
+<div class="head">
+<div class="ear e1"></div>
+<div class="ear e2"></div>
+
+<div class="eye eye1"></div>
+<div class="eye eye2"></div>
+
+</div>
+
+<div class="body"></div>
+
+<div class="tail"></div>
+
+</div>
+
+
+<div class="table"></div>
+
+
+<div class="coffee">
+
+<div class="cup">
+<div class="liquid"></div>
+</div>
+
+<div class="steam"></div>
+<div class="steam s2"></div>
+<div class="steam s3"></div>
+
+</div>
+
+</div>
+
+
+
+<!-- INVITATION -->
+
+<div class="card">
+
+<h1>Coffee? ☕</h1>
+
+<div class="message" id="message"></div>
+
+<button onclick="acceptCoffee()">
+☕ Yes, let's get coffee!
+</button>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+/* =========================
+ TYPEWRITER MESSAGE
+========================= */
+
+const text =
+`Hey! 😊 
+A bit out of the blue, but I’m ready to collect on that bet. 
+
+Let's grab a coffee this evening?`;
+
+let index=0;
+
+function typeWriter(){
+
+if(index < text.length){
+
+document.getElementById("message").innerHTML +=
+text[index];
+
+index++;
+
+setTimeout(typeWriter,35);
+
+}
+
+}
+
+setTimeout(typeWriter,2500);
+
+
+
+/* =========================
+ HEART GENERATOR
+========================= */
+
+function createHeart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+h.innerHTML="♥";
+
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=
+10+Math.random()*30+"px";
+
+h.style.animationDuration=
+5+Math.random()*8+"s";
+
+document.querySelector(".scene")
+.appendChild(h);
+
+
+setTimeout(()=>{
+h.remove();
+},12000);
+
+}
+
+setInterval(createHeart,600);
+
+
+
+/* =========================
+ MOUSE PARALLAX
+========================= */
+
+document.addEventListener(
+"mousemove",
+e=>{
+
+let x=(e.clientX/window.innerWidth-.5)*20;
+let y=(e.clientY/window.innerHeight-.5)*20;
+
+
+document.documentElement.style
+.setProperty("--mx",x+"px");
+
+document.documentElement.style
+.setProperty("--my",y+"px");
+
+});
+
+
+
+/* =========================
+ CONFETTI
+========================= */
+
+function acceptCoffee(){
+
+let msg=document.createElement("div");
+
+msg.innerHTML="Yay! ☕ I can't wait!";
+
+msg.style.position="absolute";
+msg.style.top="20%";
+msg.style.left="50%";
+msg.style.transform="translateX(-50%)";
+msg.style.fontSize="2rem";
+msg.style.color="#ff4f88";
+msg.style.zIndex="40";
+
+document.body.appendChild(msg);
+
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left="50%";
+c.style.top="50%";
+
+c.style.background=
+`hsl(${Math.random()*360},80%,70%)`;
+
+let x=(Math.random()-0.5)*600;
+let y=(Math.random()-0.5)*600;
+
+
+c.animate(
+[
+{
+transform:"translate(0,0)",
+opacity:1
+},
+{
+transform:
+`translate(${x}px,${y}px)
+rotate(720deg)`,
+opacity:0
+}
+],
+{
+duration:1500,
+easing:"cubic-bezier(.2,.8,.2,1)"
+});
+
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),1600);
+
+}
+
+
+setTimeout(()=>{
+
+window.location.href=
+"mailto:manmicheal214@gmail.com?subject=Coffee%20Date&body=Yay!%20Coffee%20sounds%20great!";
+
+},2500);
+
+}
+
+</script>
+
+</body>
+</html>
